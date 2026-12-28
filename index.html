@@ -1,1 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kiran IITD — student, developer, and creator.">
+  <meta name="theme-color" content="#111827">
+  <title>Kiran IITD</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #111827;
+      --surface: rgba(255, 255, 255, 0.055);
+      --surface-hover: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #67e8f9;
+      --accent-strong: #22d3ee;
+    }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.12), transparent 28rem),
+        radial-gradient(circle at 85% 80%, rgba(129, 140, 248, 0.10), transparent 30rem),
+        var(--background);
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    a:hover {
+      color: #a5f3fc;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      color: var(--text);
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    main {
+      display: grid;
+      gap: 96px;
+      padding-block: 96px;
+    }
+
+    .hero {
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 700px;
+      margin-bottom: 24px;
+      font-size: clamp(3rem, 9vw, 6.25rem);
+      line-height: 0.98;
+      letter-spacing: -0.065em;
+    }
+
+    h2 {
+      margin-bottom: 24px;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      letter-spacing: -0.035em;
+    }
+
+    h3 {
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+    }
+
+    .lede {
+      max-width: 650px;
+      margin-bottom: 32px;
+      color: var(--muted);
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 10px 18px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text);
+      background: var(--surface);
+      font-weight: 750;
+      text-decoration: none;
+      transition: 160ms ease;
+      transition-property: border-color, background, transform;
+    }
+
+    .button.primary {
+      border-color: var(--accent-strong);
+      color: #082f49;
+      background: var(--accent-strong);
+    }
+
+    .button:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+      color: var(--text);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .button.primary:hover {
+      color: #082f49;
+      background: #67e8f9;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      min-height: 180px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface);
+    }
+
+    .card p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .contact {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      padding: 40px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--surface);
+    }
+
+    .contact h2 {
+      margin-bottom: 8px;
+    }
+
+    .contact p {
+      max-width: 560px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding-block: 24px 40px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        width: min(100% - 32px, 1120px);
+      }
+
+      .site-header {
+        min-height: 68px;
+      }
+
+      nav {
+        gap: 14px;
+      }
+
+      main {
+        gap: 72px;
+        padding-block: 72px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .contact {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 28px;
+      }
+
+      footer {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .button {
+        transition: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .button,
+      .card,
+      .contact {
+        border: 1px solid CanvasText;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="container site-header">
+    <a class="brand" href="#top" aria-label="Kiran IITD, back to top">Kiran IITD</a>
+    <nav aria-label="Primary navigation">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero" aria-labelledby="intro-heading">
+      <p class="eyebrow">Student · Developer · Creator</p>
+      <h1 id="intro-heading">Ideas into useful things.</h1>
+      <p class="lede">I’m Kiran, a student at IIT Delhi exploring technology, building projects, and learning by making.</p>
+      <div class="actions">
+        <a class="button primary" href="#work">Explore my work</a>
+        <a class="button" href="https://github.com/kiran-iitd" rel="me noreferrer" target="_blank">GitHub profile</a>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-heading">
+      <p class="eyebrow">About</p>
+      <h2 id="about-heading">Curious by default.</h2>
+      <p class="lede">I’m interested in software, problem-solving, and turning complex ideas into simple, approachable experiences.</p>
+    </section>
+
+    <section id="work" aria-labelledby="work-heading">
+      <p class="eyebrow">Selected work</p>
+      <h2 id="work-heading">Currently building.</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Web development</h3>
+          <p>Responsive websites with clean structure, accessible markup, and thoughtful interaction.</p>
+        </article>
+        <article class="card">
+          <h3>Learning projects</h3>
+          <p>Small experiments that turn new concepts into practical, measurable progress.</p>
+        </article>
+        <article class="card">
+          <h3>Problem solving</h3>
+          <p>Applying analytical thinking to technical challenges across software and engineering.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-heading">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-heading">Let’s build something.</h2>
+        <p>Find my latest work and contributions on GitHub.</p>
+      </div>
+      <a class="button primary" href="https://github.com/kiran-iitd" rel="me noreferrer" target="_blank">Visit GitHub</a>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p>&copy; <span id="year">2026</span> Kiran IITD</p>
+    <p>Built with HTML and CSS.</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
